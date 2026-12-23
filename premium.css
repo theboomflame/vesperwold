@@ -355,3 +355,61 @@ html{scroll-padding-top:6.35rem}
   }
 }
 
+
+/* Continue the tasting-room art direction through the useful interior pages. */
+.vesper-practice{background:#e7e0c2}
+.vesper-practice figure img{aspect-ratio:1.3;object-fit:cover}
+.vesper-practice h2{max-width:15ch}
+.tasting-flight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #817d5b;border-bottom:1px solid #817d5b}
+.tasting-flight a{min-width:0;display:grid;gap:.55rem;color:#313925;text-decoration:none;padding:1.1rem clamp(.6rem,2.8vw,1.9rem);transition:background .4s ease}
+.tasting-flight a+a{border-left:1px solid #817d5b}
+.tasting-flight a:hover{background:#f6eed2}
+.tasting-flight a:focus-visible{outline-offset:-3px}
+.tasting-flight strong{font:400 clamp(1.35rem,3vw,2.45rem)/1.04 Fraunces,Georgia,serif;letter-spacing:-.04em}
+.tasting-flight small{font-size:.98rem;line-height:1.38}
+.tasting-flight span{font-weight:700;font-variant-numeric:tabular-nums;color:#575635}
+.vesperwold .project-detail:not(.project-guide) figure img{animation:vesper-portrait .8s cubic-bezier(.18,.67,.16,1) both}
+@keyframes vesper-portrait{from{transform:translateY(1.15rem) rotate(-3deg);opacity:.59}to{transform:none;opacity:1}}
+.vesperwold [data-shot] figure img{transition:filter .82s ease,opacity .65s ease,transform .85s cubic-bezier(.18,.62,.2,1)}
+.vesperwold [data-shot="verge"] figure img{filter:brightness(.76);opacity:.8;transform:translateY(.55rem)}
+.vesperwold .product>a:hover img{transform:translateY(-.35rem)}
+.vesperwold .product figure img{transition:transform .45s cubic-bezier(.18,.62,.2,1)}
+@media(max-width:660px){.tasting-flight{grid-template-columns:1fr}.tasting-flight a+a{border-left:0;border-top:1px solid #817d5b}}
+
+
+
+/* Content stays readable if animation, or the enhancement script, isn't available. */
+main>section:first-child .intro h1,main>section.intro:first-child h1,
+.project-detail .project-return,.project-guide h1{animation:scene-heading .68s cubic-bezier(.2,.67,.18,1) both}
+@keyframes scene-heading{from{opacity:.65;transform:translateY(.72rem)}to{opacity:1;transform:none}}
+
+[data-shot] .project-heading h2,[data-shot] .split h2,[data-shot] .twin h2,[data-shot] .feature-grid h2,
+[data-shot] .project-split h2,[data-shot] .project-card h3,[data-shot] .project-guide-body h2{
+  transition:transform .65s cubic-bezier(.18,.65,.22,1),opacity .55s ease;
+}
+[data-shot="verge"] .project-heading h2,[data-shot="verge"] .split h2,[data-shot="verge"] .twin h2,
+[data-shot="verge"] .feature-grid h2,[data-shot="verge"] .project-split h2,[data-shot="verge"] .project-card h3,
+[data-shot="verge"] .project-guide-body h2{transform:translateY(.48rem);opacity:.77}
+
+@media(prefers-reduced-motion:reduce){
+  [data-shot="verge"] :is(h2,h3,img){transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
+}
+
+
+.vesperwold.project-existing .intro h1{color:#263b2d;max-width:14ch}
+.vesperwold.project-existing .intro{border-bottom:1px solid #b6ac89}
+.vesperwold .project-detail:not(.project-guide) figure{position:relative;isolation:isolate;border:1px solid #6863467a}
+.vesperwold .project-detail:not(.project-guide) figure::before{
+  content:"";position:absolute;z-index:-1;inset:10% 16% 8%;
+  border-radius:50%;border:1px solid #3e3a2b66;transform:rotate(22deg);
+}
+.vesperwold .project-detail:not(.project-guide) figure::after{
+  content:"";position:absolute;z-index:-1;inset:auto 12% 9%;
+  height:16%;border-radius:50%;background:radial-gradient(ellipse,#3e3a2b55,transparent 68%);filter:blur(5px);
+}
+.vesperwold .project-detail:not(.project-guide) figure img{transform:rotate(4deg)}
+@keyframes vesper-portrait{
+  from{transform:translateY(1.15rem) rotate(-3deg);opacity:.59}
+  to{transform:rotate(4deg);opacity:1}
+}
+

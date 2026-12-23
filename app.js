@@ -101,3 +101,32 @@ if (tasting) {
   selectChapter(0);
 }
 
+
+
+// Add one restrained change of focus as each scene enters the reader's view.
+if (typeof IntersectionObserver === "function" && typeof matchMedia === "function") {
+  const calmMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!calmMotion.matches) {
+    const shots = Array.from(document.querySelectorAll("main > section, .project-guide-body > section"));
+    const visibleArea = document.documentElement.clientHeight || window.innerHeight;
+    const firstLook = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.dataset.shot = "clear";
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.03, rootMargin: "0px 0px -3% 0px" });
+    shots.forEach((shot) => {
+      if (shot.getBoundingClientRect().top < visibleArea) return;
+      shot.dataset.shot = "verge";
+      firstLook.observe(shot);
+    });
+    const stopMotion = (event) => {
+      if (!event.matches) return;
+      firstLook.disconnect();
+      shots.forEach((shot) => { delete shot.dataset.shot; });
+    };
+    if (typeof calmMotion.addEventListener === "function") calmMotion.addEventListener("change", stopMotion);
+  }
+}
+
