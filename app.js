@@ -44,3 +44,60 @@ if (planner && summary) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 }
+
+
+// Keep the links useful without JavaScript; enhance them into a manual tasting sequence.
+const tasting = document.querySelector("[data-tasting]");
+if (tasting) {
+  const tablist = tasting.querySelector("[data-tabs]");
+  const tabs = Array.from(tablist.querySelectorAll("[data-chapter-link]"));
+  const panels = new Map(
+    Array.from(tasting.querySelectorAll("[data-panel]"), (panel) => [panel.dataset.panel, panel])
+  );
+
+  function selectChapter(index, focus = false) {
+    const selected = tabs[index];
+    tasting.dataset.chapter = selected.dataset.chapterLink;
+    tabs.forEach((tab, tabIndex) => {
+      const key = tab.dataset.chapterLink;
+      const panel = panels.get(key);
+      const active = tabIndex === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.inert = !active;
+      panel.tabIndex = active ? 0 : -1;
+      if (active) panel.removeAttribute("aria-hidden");
+      else panel.setAttribute("aria-hidden", "true");
+    });
+    if (focus) selected.focus();
+  }
+
+  tablist.setAttribute("role", "tablist");
+  tablist.setAttribute("aria-label", "Choose a sparkling tea blend");
+  tabs.forEach((tab, index) => {
+    const panel = panels.get(tab.dataset.chapterLink);
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    tab.addEventListener("click", (event) => {
+      if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      selectChapter(index, true);
+    });
+    tab.addEventListener("keydown", (event) => {
+      const next = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+        " ": index
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      selectChapter(next, true);
+    });
+  });
+  selectChapter(0);
+}
+

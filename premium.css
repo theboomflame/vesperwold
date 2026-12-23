@@ -104,3 +104,254 @@ html{scroll-padding-top:6.35rem}
 .vesperwold>header{position:sticky;top:0;z-index:30;background:var(--forest)}
 .vesperwold>.skip{position:fixed;z-index:40}
 @media(max-width:690px){html{scroll-padding-top:5.6rem}}
+
+
+/* One still-life set, with a different light and pour for each blend. */
+.tasting-room {
+  --room: #17251c;
+  --room-deep: #111c15;
+  --light-pool: #73753d;
+  --ring: #b5b16a;
+  --chapter-accent: #e8ce72;
+  --floor: #55572f;
+  --shift: 8deg;
+  position: relative;
+  isolation: isolate;
+  color: #fff2dc;
+  background: var(--room-deep);
+  transition: background-color .65s ease;
+  overflow: clip;
+}
+.tasting-room[data-chapter="peach"] {
+  --room: #442d27;
+  --room-deep: #2e211e;
+  --light-pool: #a97459;
+  --ring: #de9b7a;
+  --chapter-accent: #ffc4a5;
+  --floor: #744c3b;
+  --shift: -6deg;
+}
+.tasting-room[data-chapter="blackcurrant"] {
+  --room: #382a3c;
+  --room-deep: #241c2a;
+  --light-pool: #876891;
+  --ring: #b78cc2;
+  --chapter-accent: #e8bced;
+  --floor: #62476c;
+  --shift: 5deg;
+}
+.tasting-room::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 71% 32%, var(--light-pool), var(--room) 38%, transparent 74%);
+}
+.tasting-layout {
+  min-height: clamp(34rem, 53vw, 48rem);
+  display: grid;
+  grid-template-columns: minmax(22rem, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+.tasting-copy {
+  position: relative;
+  z-index: 4;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.tasting-copy h1 {
+  margin: 0 0 clamp(1.1rem, 2vw, 1.6rem);
+  max-width: 12ch;
+  line-height: .9;
+  font-size: clamp(3.7rem, 7.7vw, 8rem);
+  letter-spacing: -.086em;
+}
+.tasting-copy h1 em {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--chapter-accent);
+  transition: color .4s ease;
+}
+.tasting-copy p {
+  font-size: clamp(1.06rem, 1.7vw, 1.35rem);
+  line-height: 1.45;
+  max-width: 27ch;
+  color: #f1e4ce;
+  margin: 0 0 1.5rem;
+}
+.tasting-range {
+  display: inline-flex;
+  gap: .7rem;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--chapter-accent);
+  padding: .45rem 0;
+  font-weight: 700;
+}
+.tasting-range:hover { color: var(--chapter-accent); }
+.tasting-stage {
+  min-width: 0;
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  isolation: isolate;
+  perspective: 1000px;
+}
+.tasting-panel {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  text-align: center;
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem 0 1.8rem;
+}
+.tasting-panel[aria-hidden="true"] {
+  pointer-events: none;
+  z-index: 1;
+}
+.tasting-can {
+  align-self: center;
+  display: block;
+  width: auto;
+  height: clamp(19rem, 34vw, 34rem);
+  max-width: min(80%, 30rem);
+  object-fit: contain;
+  transform: rotateZ(var(--shift)) translateY(-.45rem);
+  transform-origin: center 65%;
+  filter: drop-shadow(20px 24px 21px #0a090a89);
+  transition: opacity .43s ease-out, transform .76s cubic-bezier(.16, .8, .3, 1),
+    filter .65s ease;
+  will-change: opacity, transform;
+}
+.tasting-panel[aria-hidden="true"] .tasting-can {
+  opacity: 0;
+  transform: rotateZ(-12deg) translate3d(-9%, 1.4rem, -8rem) scale(.92);
+  filter: drop-shadow(6px 8px 7px #0a090a28);
+}
+.tasting-ring {
+  position: absolute;
+  z-index: 0;
+  top: clamp(2.9rem,7vw,6rem);
+  left: 6%;
+  width: 88%;
+  height: min(76%, 34rem);
+  border: 1px solid var(--ring);
+  border-radius: 49.5% 50% 50% 49.5%;
+  transform: rotate(-25deg);
+  opacity: .38;
+  transition: border-color .54s ease, transform .7s ease;
+  pointer-events: none;
+}
+.tasting-room[data-chapter="peach"] .tasting-ring { transform: rotate(15deg); }
+.tasting-room[data-chapter="blackcurrant"] .tasting-ring { transform: rotate(-10deg); }
+.tasting-shadow {
+  position: absolute;
+  z-index: 1;
+  left: 18%;
+  bottom: 22%;
+  height: 15%;
+  width: 67%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 52% 48%, #100b11b0, var(--floor) 42%, transparent 72%);
+  filter: blur(9px);
+}
+.tasting-caption {
+  position: relative;
+  align-self: end;
+  transition: opacity .33s ease, transform .6s ease;
+}
+.tasting-panel[aria-hidden="true"] .tasting-caption { opacity: 0; transform: translateY(.65rem); }
+.tasting-caption h2 {
+  font-size: clamp(1.58rem, 3vw, 3rem);
+  letter-spacing: -.055em;
+}
+.tasting-caption p { margin: .35rem 0 .25rem; color: #fff0db; }
+.tasting-caption a { display: inline-grid; grid-auto-flow: column; align-items: center; gap: .45rem; min-height: 2.75rem; color: var(--chapter-accent); text-underline-offset: .25rem; }
+.tasting-select { border-top: 1px solid #ffedcb50; }
+.tasting-tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.tasting-tabs a {
+  min-width: 0;
+  min-height: 3.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .72rem clamp(.55rem, 2.3vw, 1.7rem);
+  position: relative;
+  text-decoration: none;
+  font-size: clamp(.98rem, 2.1vw, 1.37rem);
+  border-inline-start: 1px solid #ffedcb50;
+}
+.tasting-tabs a:last-child { border-inline-end: 1px solid #ffedcb50; }
+.tasting-tabs a:is(:hover, [aria-selected="true"]) { color: var(--chapter-accent); background: #fff5db16; }
+.tasting-tabs a[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 3px solid currentColor;
+}
+.tasting-tabs span { font-variant-numeric: tabular-nums; font-size: .84em; opacity: .88; }
+.tasting-tabs a:focus-visible,.tasting-panel:focus-visible { outline: 2px solid var(--chapter-accent); outline-offset: -4px; }
+.project-home .project-range { border-block-start: 1px solid #c9b797; }
+.project-home .project-cards { gap: clamp(.8rem, 2.3vw, 2.1rem); }
+.project-home .project-card h3 { font-size: clamp(1.49rem, 2.5vw, 2.55rem); }
+@media(max-width: 760px) {
+  .tasting-room::before { background: radial-gradient(ellipse at 51% 62%, var(--light-pool), var(--room) 44%, transparent 78%); }
+  .tasting-layout { min-height: 0; grid-template-columns: 1fr; }
+  .tasting-copy { padding-block: 2.7rem .3rem; }
+  .tasting-copy h1 { font-size: clamp(3.3rem, 13vw, 5.5rem); margin-bottom: 1rem; }
+  .tasting-copy p { margin-bottom: .45rem; }
+  .tasting-stage { min-height: clamp(20rem, 73vw, 34rem); }
+  .tasting-panel { padding: .25rem 0 .55rem; }
+  .tasting-can { height: clamp(12.2rem, 51vw, 23rem); }
+  .tasting-ring { top: 8%; left: 15%; width: 70%; height: 66%; }
+  .tasting-shadow { bottom: 24%; }
+  .tasting-tabs a { gap: .45rem; }
+}
+@media(max-width: 420px) {
+  .tasting-tabs a { min-height: 3.25rem; justify-content: center; padding-inline: .18rem; font-size: clamp(.82rem,3.9vw,1rem); }
+  .tasting-tabs span { display: none; }
+}
+
+
+
+@property --room {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #17251c;
+}
+@property --light-pool {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #73753d;
+}
+.tasting-room {
+  transition: --room .72s ease, --light-pool .72s ease, background-color .65s ease;
+}
+.tasting-room::before {
+  --room: inherit;
+  --light-pool: inherit;
+}
+
+
+
+/* Place the controls before the panels in the keyboard order, below them visually. */
+.tasting-layout {
+  grid-template-areas: "copy stage" "selector selector";
+  grid-template-rows: minmax(clamp(33rem, 52vw, 46.5rem), auto) auto;
+}
+.tasting-copy { grid-area: copy; }
+.tasting-stage { grid-area: stage; }
+.tasting-select { grid-area: selector; }
+@media(max-width: 760px) {
+  .tasting-layout {
+    grid-template-areas: "copy" "stage" "selector";
+    grid-template-rows: auto;
+  }
+}
+
